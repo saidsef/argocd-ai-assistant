@@ -7,9 +7,9 @@ The run does not need a GPU, an API key or a release.
 
 ## Prerequisites
 
-`kind`, `kubectl`, `helm`, a running `docker`, `node` with `yarn`, `python3` and `curl`.
-The run downloads Argo CD's manifests, the Helm chart, the operator and container
-images, and needs internet access.
+The harness needs `kind`, `kubectl`, `helm`, a running `docker`, `node` with `yarn`,
+`python3` and `curl`. It also needs internet access, because it downloads Argo CD's
+manifests, Helm chart, operator and container images.
 
 ## Usage
 
@@ -30,8 +30,7 @@ Each method runs in its own cluster, `argocd-ai-<method>`. A successful run ends
 | `OPERATOR_VERSION` | `v0.18.0` | argocd-operator release for the operator method |
 | `PORT` | `18080` | local port that `verify.sh` forwards to `argocd-server` |
 
-`verify.sh [namespace] [kube-context]` runs the checks on their own against any
-cluster.
+`verify.sh [namespace] [kube-context]` runs only the checks, against any cluster.
 
 ## Checks
 
@@ -64,8 +63,8 @@ password in the `argocd-cluster` Secret under `admin.password`.
 
 The mock streams the same reply to every request. To use a real backend, point
 `extension.config.assistant` at it instead of `http://mock-llm:8000`, for example
-`http://ollama.ollama.svc.cluster.local:11434`. An external provider needs its API key
-injected by the proxy, as
+`http://ollama.ollama.svc.cluster.local:11434`. An external provider also needs the
+proxy to inject its API key, as
 [API token injection](../../docs/deployment/proxy.md#api-token-injection) describes.
 
 ## Tearing down
@@ -78,13 +77,13 @@ kind delete cluster --name argocd-ai-raw   # or -helm, -operator
 
 | Path | Purpose |
 |---|---|
-| `setup.sh` | Creates the cluster, builds and serves the tar, deploys the mock, installs Argo CD and runs `verify.sh` |
-| `verify.sh` | The nine checks, for any install method |
+| `setup.sh` | Creates a kind cluster, builds and serves the tar, deploys a mock LLM, installs Argo CD and runs `verify.sh` |
+| `verify.sh` | Nine checks, for any install method |
 | `ext-host.yaml` | nginx serving the locally built tar inside the cluster |
 | `mock-llm.yaml` | OpenAI-compatible mock that streams a fixed reply and echoes the `Authorization` header |
-| `settings-configmap.yaml` | The settings extension without a model, which makes the Assistant ask the backend for one |
-| `llm-api-secret.yaml` | The labelled Secret the proxy reads the API key from |
-| `sample-app.yaml` | A minimal Application for the proxy's authorisation check |
-| `raw-cm-patch.yaml`, `raw-server-patch.yaml` | The `argocd-cm` and `argocd-server` patches for the raw method |
+| `settings-configmap.yaml` | Settings extension without a model, which makes the Assistant ask the backend for one |
+| `llm-api-secret.yaml` | Labelled Secret that holds the proxy's API key |
+| `sample-app.yaml` | Minimal Application for the proxy's authorisation check |
+| `raw-cm-patch.yaml`, `raw-server-patch.yaml` | `argocd-cm` and `argocd-server` patches for the raw method |
 | `helm-values.yaml` | Values for the Helm method |
-| `operator-cr.yaml` | The ArgoCD resource for the operator method |
+| `operator-cr.yaml` | ArgoCD resource for the operator method |

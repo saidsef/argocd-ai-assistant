@@ -1,13 +1,13 @@
 # Contributing
 
-Open an issue to discuss a change before you start work on it. Everyone taking part follows the [Code of Conduct](#code-of-conduct).
+Open an issue to discuss a change before you start work on it. Everyone who takes part follows the [Code of Conduct](#code-of-conduct).
 
-## Pull Request Process
+## Pull request process
 
-1. Run `yarn typecheck`, `yarn test` and `yarn build-dev` before you open the pull request. CI runs the tests and a production build.
-2. Give the pull request a [conventional commit](https://www.conventionalcommits.org/) title. Every merge to `main` publishes a release, and the commit titles set its version. A `feat` title gives a minor release, `!` or `BREAKING CHANGE` gives a major one, and any other title gives a patch.
-3. Update `docs/` when the change affects behaviour, settings or installation. `yarn build-docs` builds the site with Podman, and the build fails on a broken link.
-4. Test the pull request on a real cluster with its `pr-<number>` pre-release, which holds the extension tar. The pre-release is deleted when the pull request closes, or after three days.
+1. Run `yarn typecheck`, `yarn test` and `yarn build-dev` before you open a pull request. CI runs tests and a production build.
+2. Give the pull request a [conventional commit](https://www.conventionalcommits.org/) title. Every merge to `main` publishes a release, and commit titles set its version. A `feat` title gives a minor release, `!` or `BREAKING CHANGE` gives a major one, and any other title gives a patch.
+3. Update `docs/` when a change affects behaviour, settings or installation. `yarn build-docs` builds the site with Podman, and fails on a broken link.
+4. Test the pull request on a real cluster with its `pr-<number>` pre-release, which holds the extension tar. A workflow deletes the pre-release when the pull request closes, or after three days.
 5. Merge once a maintainer approves. If you cannot merge, ask a reviewer to merge for you.
 
 ## Code of Conduct

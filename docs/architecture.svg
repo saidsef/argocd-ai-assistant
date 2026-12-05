@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 770" width="1000" height="770" role="img" aria-labelledby="svgtitle svgdesc" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
   <title id="svgtitle">Assistant for Argo CD architecture</title>
-  <desc id="svgdesc">The Assistant tab runs in the browser inside the Argo CD UI. The argocd-server pod serves the extension bundle and its settings ConfigMap, and answers same-origin Argo CD API calls for manifests, events, pod logs and the Application summary. Chat requests carry that context to an OpenAI-compatible LLM backend through the proxy extension at /extensions/assistant, which authorises every request against an Application using the Argocd-Application-Name and Argocd-Project-Name headers, and streams the answer back over SSE. MCP servers are the exception: the browser calls them directly rather than through the proxy, so each one must send CORS headers for the Argo CD origin.</desc>
+  <desc id="svgdesc">The Assistant tab runs in the browser inside the Argo CD UI. The argocd-server pod serves the extension bundle and its settings ConfigMap, and answers same-origin Argo CD API calls for manifests, events, pod logs and the Application summary. Chat requests carry that context to an OpenAI-compatible LLM backend through the proxy extension at /extensions/assistant, which authorises every request against an Application using the Argocd-Application-Name and Argocd-Project-Name headers, and streams the answer back over SSE. MCP servers are the exception. The browser calls them directly rather than through the proxy, and each one must send CORS headers for the Argo CD origin.</desc>
 
   <!-- The light palette is set with presentation attributes so the diagram still renders
        if a strict CSP drops this block. Dark mode overrides only the colours. -->
@@ -143,7 +143,7 @@
   <path class="div" d="M236 626 H604" stroke="#d0d7de" stroke-width="1"/>
   <text class="s" x="236" y="648" fill="#656d76" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">/v1/chat/completions</text>
   <text class="l" x="236" y="670" fill="#24292f" font-size="12">vLLM, Ollama, OpenAI, Azure OpenAI, DeepSeek, or any</text>
-  <text class="l" x="236" y="690" fill="#24292f" font-size="12">server that speaks the chat completions API</text>
+  <text class="l" x="236" y="690" fill="#24292f" font-size="12">server that offers the chat completions API</text>
 
   <!-- ===================== MCP servers ===================== -->
   <path class="o-s" d="M622 179 H650 q16 0 16 16 V372 q0 16 16 16 H686" fill="none" stroke="#bc4c00" stroke-width="1.8" marker-end="url(#arw-o)"/>
@@ -158,11 +158,11 @@
   </g>
   <text class="t" x="746" y="332" fill="#1f2328" font-size="16" font-weight="600">MCP servers</text>
   <path class="div" d="M706 348 H964" stroke="#d0d7de" stroke-width="1"/>
-  <text class="l" x="706" y="370" fill="#24292f" font-size="12">HTTP-streamable JSON-RPC</text>
+  <text class="l" x="706" y="370" fill="#24292f" font-size="12">Streamable HTTP, JSON-RPC</text>
   <text class="s" x="706" y="390" fill="#656d76" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Authorization: Bearer &lt;token&gt;</text>
-  <text class="l" x="706" y="414" fill="#24292f" font-size="11.5">the browser calls these itself,</text>
-  <text class="l" x="706" y="432" fill="#24292f" font-size="11.5">so each must send CORS headers</text>
-  <text class="l" x="706" y="450" fill="#24292f" font-size="11.5">for the Argo CD origin</text>
+  <text class="l" x="706" y="414" fill="#24292f" font-size="11.5">each must send CORS headers</text>
+  <text class="l" x="706" y="432" fill="#24292f" font-size="11.5">for the Argo CD origin, because</text>
+  <text class="l" x="706" y="450" fill="#24292f" font-size="11.5">the browser calls them itself</text>
 
-  <text class="s" x="20" y="742" fill="#656d76" font-size="11.5">A dashed border marks a service outside the argocd-server pod. Blue is the LLM path the proxy extension carries, orange the MCP path the browser makes itself.</text>
+  <text class="s" x="20" y="742" fill="#656d76" font-size="11.5">A dashed border marks a service outside the argocd-server pod. Blue is the LLM path through the proxy extension, and orange is the MCP path that the browser calls directly.</text>
 </svg>
