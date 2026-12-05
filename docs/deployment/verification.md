@@ -1,6 +1,6 @@
 # Verification and troubleshooting
 
-Run these checks after `argocd-server` restarts. The commands use the container names from the Operator and raw manifest pages. The Helm chart names the server container `server` and the installer `argocd-ai-assistant`.
+Run these checks after `argocd-server` restarts. The commands use container names from the Operator and raw manifest pages. The Helm chart names the server container `server` and the installer `argocd-ai-assistant`.
 
 ## Checks
 
@@ -25,7 +25,7 @@ Run these checks after `argocd-server` restarts. The commands use the container 
     curl -sk https://localhost:8080/extensions.js | grep -c 'argocdAssistantSettings *='
     ```
 
-    A count above zero from the first command means the extension loaded. From the second, it means a settings file loaded.
+    A count above zero from the first command means that the extension loaded, and from the second that a settings file loaded.
 
 4. The proxy answers. This needs an admin session and an existing Application:
 
@@ -59,7 +59,7 @@ The [kind harness](local-testing.md) runs these checks and more against a throwa
 
 ### "LLM endpoint not found (404)"
 
-The proxy is registered under a name other than `assistant`, as [Extension name](proxy.md#extension-name) describes. List the proxy keys in `argocd-cm`:
+The most likely cause is a proxy registered under a name other than `assistant`, as [Extension name](proxy.md#extension-name) describes. List the proxy keys in `argocd-cm`:
 
 ```shell
 kubectl -n argocd get cm argocd-cm -o jsonpath='{.data}' | grep -o 'extension\.config\.[a-z0-9-]*'
@@ -77,11 +77,11 @@ The backend rejected the API key. Check that the Secret holds `Bearer <your-api-
 
 ### Model choice message
 
-With `model` unset, the Assistant asks the backend for `/v1/models`. When the backend serves several models, the message lists them, and one of them goes in the `model` [setting](settings.md). When the lookup returns nothing, check that the backend is reachable from `argocd-server` and serves `/v1/models`. The browser console shows the status it returned.
+With `model` unset, the Assistant asks the backend for `/v1/models`. When the backend serves several models, the message lists them. Set one of them in the `model` [setting](settings.md). When the lookup returns nothing, check that the backend is reachable from `argocd-server` and serves `/v1/models`. The browser console shows the status code that the lookup returned.
 
 ### Empty reply
 
-The message names the cause from the stream's `finish_reason`:
+The error message gives the cause, taken from the stream's `finish_reason`:
 
 | Cause | Fix |
 |---|---|
@@ -91,7 +91,7 @@ The message names the cause from the stream's `finish_reason`:
 
 ### "The assistant stopped responding"
 
-The backend stayed silent for longer than the extension's fixed limit, which a setting cannot change. A backend that loads its model on the first request may need to keep the model loaded. [Connection timeouts](proxy.md#connection-timeouts) covers the proxy's own settings.
+The backend stayed silent for longer than the extension's fixed limit, which a setting cannot change. A backend that loads its model on the first request may need to keep it loaded. [Connection timeouts](proxy.md#connection-timeouts) covers the proxy's own settings.
 
 ### CORS errors in the browser console
 
