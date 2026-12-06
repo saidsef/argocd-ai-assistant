@@ -2,7 +2,7 @@
 
 Use this page when you apply Argo CD's own `install.yaml`. Steps 1 to 3 change Argo CD's ConfigMaps, and steps 4 and 5 patch the `argocd-server` Deployment. [Applying the changes](#applying-the-changes) gives the commands.
 
-In the snippets, replace `<version>` with a [release](../deployment.md#release-artefacts) and the service URL with your backend.
+In each snippet, replace `<version>` with a [release](../deployment.md#release-artefacts) and the service URL with your backend.
 
 ## 1. Proxy extension
 
@@ -30,7 +30,7 @@ data:
     - url: http://ollama.ollama.svc.cluster.local:11434
 ```
 
-The key must be `extension.config.assistant`, as [Extension name](proxy.md#extension-name) explains. A provider that needs an API key takes a header from a Secret, as described in [API token injection](proxy.md#api-token-injection).
+The key must be `extension.config.assistant`, as [Extension name](proxy.md#extension-name) explains. A provider that needs an API key gets its header from a Secret, as [API token injection](proxy.md#api-token-injection) describes.
 
 ## 3. RBAC
 
@@ -46,7 +46,7 @@ data:
     p, role:readonly, extensions, invoke, assistant, allow
 ```
 
-Add the `p` line to your existing policy rather than replacing it. `policy.default` gives every user `role:readonly`. Leave it out if you assign roles yourself, as long as each user of the Assistant can invoke the extension and read the Application. [RBAC](proxy.md#rbac) has the details.
+Add the `p` line to your existing policy instead of replacing it. `policy.default` gives every user `role:readonly`. Leave it out if you assign roles yourself, as long as each user of the Assistant can invoke the extension and read their Applications. [RBAC](proxy.md#rbac) has the details.
 
 ## 4. Extension installer
 
@@ -80,11 +80,11 @@ spec:
           emptyDir: {}
 ```
 
-The `argocd-server` container's mount is required. Without it, the extension is extracted but never served.
+The `argocd-server` container needs its own mount. Without it, the installer extracts the extension but Argo CD never serves it.
 
 ## 5. Settings extension
 
-This step is optional. Add it to name a model, replace the prompt or add MCP servers. [Settings extension](settings.md) has the ConfigMap, and this adds its volume and mount to the same Deployment:
+This step is optional. Add it to name a model, replace the prompt or add MCP servers. [Settings extension](settings.md) has the ConfigMap, and this patch adds its volume and mount to the same Deployment:
 
 ```yaml
 spec:

@@ -1,8 +1,8 @@
 # Install with the Argo CD Operator
 
-Use this page when Argo CD is managed by the `ArgoCD` custom resource, from argocd-operator or OpenShift GitOps. Each step is a block of that resource, and [the whole resource](#the-whole-resource) puts them together. It needs argocd-operator v0.18.0 or later, because earlier releases ignore `spec.server.volumeMounts`.
+Use this page when argocd-operator or OpenShift GitOps manages Argo CD through an `ArgoCD` custom resource. Each step below is one block of that resource, and [The whole resource](#the-whole-resource) combines them. This setup needs argocd-operator v0.18.0 or later, because earlier releases ignore `spec.server.volumeMounts`.
 
-In the snippets, replace `<version>` with a [release](../deployment.md#release-artefacts) and the service URL with your backend.
+In each snippet, replace `<version>` with a [release](../deployment.md#release-artefacts) and the service URL with your backend.
 
 ## 1. Proxy extension
 
@@ -23,7 +23,7 @@ spec:
       - url: http://ollama.ollama.svc.cluster.local:11434
 ```
 
-The key must be `extension.config.assistant`, as [Extension name](proxy.md#extension-name) explains. A provider that needs an API key takes a header from a Secret, as described in [API token injection](proxy.md#api-token-injection).
+The key must be `extension.config.assistant`, as [Extension name](proxy.md#extension-name) explains. A provider that needs an API key gets its header from a Secret, as [API token injection](proxy.md#api-token-injection) describes.
 
 ## 3. RBAC
 
@@ -35,7 +35,7 @@ spec:
       p, role:readonly, extensions, invoke, assistant, allow
 ```
 
-Add the `p` line to your existing policy rather than replacing it. `defaultPolicy` gives every user `role:readonly`. Leave it out if you assign roles yourself, as long as each user of the Assistant can invoke the extension and read the Application. [RBAC](proxy.md#rbac) has the details.
+Add the `p` line to your existing policy instead of replacing it. `defaultPolicy` gives every user `role:readonly`. Leave it out if you assign roles yourself, as long as each user of the Assistant can invoke the extension and read their Applications. [RBAC](proxy.md#rbac) has the details.
 
 ## 4. Extension installer
 
@@ -61,11 +61,11 @@ spec:
         emptyDir: {}
 ```
 
-The second `volumeMounts` list belongs to the `argocd-server` container. Without it, the extension is extracted but never served.
+The second `volumeMounts` list belongs to the `argocd-server` container. Without it, the installer extracts the extension but Argo CD never serves it.
 
 ## 5. Settings extension
 
-This step is optional. Add it to name a model, replace the prompt or add MCP servers. [Settings extension](settings.md) has the ConfigMap, and this mounts it:
+This step is optional. Add it to name a model, replace the prompt or add MCP servers. [Settings extension](settings.md) has the ConfigMap, and this block mounts it:
 
 ```yaml
 spec:
