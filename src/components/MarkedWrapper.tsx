@@ -126,9 +126,13 @@ const MarkedWrapper = ({
         }
     }, [html]);
 
+    // React 19 rewrites innerHTML whenever this object is new, even when the HTML is the same. That
+    // would erase the copy controls added above on every re-render.
+    const markup = React.useMemo(() => ({ __html: html }), [html]);
+
     return (
         <>
-            <div ref={contentRef} className="marked-content" onClick={onCopyClick} dangerouslySetInnerHTML={{ __html: html }} />
+            <div ref={contentRef} className="marked-content" onClick={onCopyClick} dangerouslySetInnerHTML={markup} />
             <span className="sr-only" role="status" aria-live="polite">
                 {copyState === "copied" ? 'Code copied to clipboard' : copyState === "failed" ? 'Could not copy to clipboard' : ''}
             </span>
